@@ -1,0 +1,21 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Open portfolio in Edge",
+      "type": "msedge",
+      "request": "launch",
+      "url": "http://localhost:4185",
+      "preLaunchTask": "Portfolio: dev server",
+      "webRoot": "${workspaceFolder}"
+    },
+    {
+      "name": "Open portfolio in Chrome",
+      "type": "chrome",
+      "request": "launch",
+      "url": "http://localhost:4185",
+      "preLaunchTask": "Portfolio: dev server",
+      "webRoot": "${workspaceFolder}"
+    }
+  ]
+}

@@ -1,0 +1,4 @@
+{
+  // index.html here is Vite's source page: Live Server can't run it. Use F5 or "npm run dev".
+  "liveServer.settings.root": "/dist"
+}
