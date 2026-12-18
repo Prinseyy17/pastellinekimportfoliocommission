@@ -1,0 +1,166 @@
+/* =========================================================
+   Walk-through gallery (#/gallery)
+   ========================================================= */
+.hall {
+  position: relative; height: calc(100svh - var(--header-h)); min-height: 520px;
+  overflow: hidden; background: #060405; isolation: isolate;
+}
+
+.hall__stage {
+  position: absolute; inset: 0; overflow: hidden; touch-action: none; cursor: grab;
+  user-select: none; -webkit-user-select: none;
+  background: radial-gradient(ellipse 60% 50% at 50% 45%, rgba(74, 13, 22, 0.35), transparent 70%), #060405;
+}
+.hall__stage:active { cursor: grabbing; }
+.hall__world {
+  position: absolute; left: 50%; top: 50%; width: 0; height: 0;
+  transform-style: preserve-3d; will-change: transform;
+}
+.hall__world > *, .g-group > * { position: absolute; }
+.g-group { transform-style: preserve-3d; }
+.hall__vignette {
+  position: absolute; inset: 0; pointer-events: none;
+  background:
+    radial-gradient(ellipse 75% 70% at 50% 50%, transparent 55%, rgba(6, 4, 5, 0.85) 100%),
+    linear-gradient(180deg, rgba(6, 4, 5, 0.5), transparent 18%, transparent 82%, rgba(6, 4, 5, 0.6));
+}
+
+/* ---- architecture ---- */
+.g-floor, .g-ceil, .g-wall { left: 0; top: 0; backface-visibility: hidden; }
+.g-floor, .g-ceil { width: 1500px; height: 1002px; margin: -501px 0 0 -750px; }
+.g-floor {
+  background:
+    linear-gradient(90deg, transparent 49.6%, rgba(200, 29, 46, 0.22) 49.6% 50.4%, transparent 50.4%),
+    repeating-linear-gradient(0deg, rgba(245, 240, 241, 0.05) 0 1px, transparent 1px 250px),
+    repeating-linear-gradient(90deg, rgba(245, 240, 241, 0.04) 0 1px, transparent 1px 250px),
+    linear-gradient(90deg, #0d0a0b, #151012 50%, #0d0a0b);
+}
+.g-ceil {
+  background:
+    linear-gradient(90deg, transparent 47%, rgba(255, 236, 228, 0.07) 49% 51%, transparent 53%),
+    #080607;
+}
+.g-wall {
+  width: 1002px; height: 850px; margin: -425px 0 0 -501px;
+  background:
+    linear-gradient(180deg, rgba(0, 0, 0, 0.55), transparent 22%, transparent 86%, rgba(0, 0, 0, 0.6)),
+    repeating-linear-gradient(90deg, rgba(245, 240, 241, 0.03) 0 1px, transparent 1px 250px),
+    #141012;
+}
+.g-wall--end { width: 1500px; margin-left: -750px; background-color: #1a1214; }
+
+/* ---- wall lettering ---- */
+.g-label {
+  left: 0; top: 0; width: 900px; margin: -60px 0 0 -450px; text-align: center;
+  font: 800 64px/1 var(--f-display); letter-spacing: -0.03em; color: rgba(245, 240, 241, 0.86);
+  display: grid; gap: 14px; pointer-events: none; backface-visibility: hidden;
+}
+.g-label .mono { font-size: 18px; color: var(--ember); letter-spacing: 0.14em; }
+.g-label--sub { font: 500 22px/1.2 var(--f-mono); color: var(--muted); letter-spacing: 0.1em; text-transform: uppercase; }
+.g-label--sub .mono { font-size: 40px; font-family: var(--f-display); font-weight: 700; color: rgba(245, 240, 241, 0.8); letter-spacing: -0.02em; text-transform: none; }
+/* Finale call to action on the end wall */
+.g-cta {
+  left: 0; top: 0; width: 640px; margin: -48px 0 0 -320px; min-height: 96px; padding: 18px 28px;
+  display: grid; gap: 6px; justify-items: center; text-align: center; border-radius: 999px;
+  background: var(--crimson); color: var(--text); font: 700 30px/1.1 var(--f-display); letter-spacing: -0.01em;
+  box-shadow: 0 20px 60px -10px rgba(200, 29, 46, 0.6); backface-visibility: hidden;
+  transition: background-color var(--t-fast) ease;
+}
+.g-cta .mono { font-size: 13px; letter-spacing: 0.16em; text-transform: uppercase; opacity: 0.85; }
+.g-cta:hover { background: var(--ember); color: var(--bg); }
+.g-cta:focus-visible { outline: 4px solid var(--text); outline-offset: 8px; }
+
+/* ---- hung work ---- */
+.g-piece { left: 0; top: 0; backface-visibility: hidden; transform-style: flat; }
+.g-piece::before { /* picture light washing the wall */
+  content: ""; position: absolute; inset: -40% -30% -25%; z-index: -1; pointer-events: none;
+  background: radial-gradient(ellipse 50% 55% at 50% 30%, rgba(255, 228, 220, 0.09), transparent 70%);
+}
+.g-piece__frame {
+  display: block; width: 100%; height: 100%; padding: 0; border: 10px solid #050304; border-radius: 2px;
+  background: #050304; cursor: pointer;
+  box-shadow: 0 30px 60px -20px rgba(0, 0, 0, 0.95), 0 0 0 1px rgba(245, 240, 241, 0.1);
+  transition: box-shadow var(--t) var(--ease);
+}
+/* container queries stop Chrome painting the picture on a 3D-tilted plane */
+.g-piece__frame .slot { border-radius: 0; height: 100%; container-type: normal; }
+.g-piece__frame:hover, .g-piece.is-focus .g-piece__frame {
+  box-shadow: 0 30px 70px -18px rgba(0, 0, 0, 0.95), 0 0 0 2px var(--ember), 0 0 60px -10px rgba(200, 29, 46, 0.55);
+}
+.g-piece__veil { display: block; width: 100%; height: 100%; background: linear-gradient(135deg, #1c1417, #0b090a); }
+.g-piece__frame:focus-visible { outline: 3px solid var(--ember); outline-offset: 8px; }
+.g-piece__card {
+  position: absolute; top: calc(100% + 26px); left: 0; display: grid; gap: 4px;
+  padding: 10px 14px; background: rgba(245, 240, 241, 0.92); color: #130e10; border-radius: 2px;
+  font: 600 15px/1.25 var(--f-body); max-width: 300px; pointer-events: none;
+}
+.g-piece__card .mono { font-size: 11px; color: var(--crimson); letter-spacing: 0.1em; }
+
+/* ---- HUD ---- */
+.g-hud { position: absolute; left: 0; right: 0; z-index: 2; display: flex; gap: var(--s2); padding: var(--s2) var(--pad); pointer-events: none; }
+.g-hud > * { pointer-events: auto; }
+.g-hud--top { top: 0; align-items: center; justify-content: space-between; background: linear-gradient(180deg, rgba(6, 4, 5, 0.8), transparent); }
+.g-hud--bottom { bottom: 0; align-items: flex-end; background: linear-gradient(0deg, rgba(6, 4, 5, 0.85), transparent); padding-top: var(--s6); }
+
+.g-exit { min-height: 44px; align-items: center; white-space: nowrap; }
+.g-zones { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; min-width: 0; padding: 4px; }
+.g-zones .chip { flex: none; background: rgba(19, 14, 16, 0.75); backdrop-filter: blur(8px); text-transform: none; letter-spacing: 0; font: 500 13px var(--f-body); color: var(--muted); }
+.g-zones .chip.is-on { background: var(--crimson); border-color: var(--crimson); color: var(--text); }
+.g-zones__no { font-family: var(--f-mono); font-size: 11px; opacity: 0.8; margin-right: 4px; }
+
+.g-plaque {
+  flex: 0 1 380px; padding: var(--s2) var(--s3); border: 1px solid var(--line); border-radius: var(--r-lg);
+  background: rgba(19, 14, 16, 0.82); backdrop-filter: blur(14px);
+}
+.g-plaque__meta { font-size: 11px; color: var(--ember); letter-spacing: 0.08em; text-transform: uppercase; }
+.g-plaque__title { font: 700 22px/1.2 var(--f-display); letter-spacing: -0.01em; margin: 6px 0 var(--s2); }
+.g-plaque__actions { display: flex; align-items: center; gap: var(--s3); flex-wrap: wrap; }
+
+.g-tour {
+  margin-left: auto; display: flex; align-items: center; gap: var(--s1);
+  padding: 4px; border: 1px solid var(--line); border-radius: 999px; background: rgba(19, 14, 16, 0.82); backdrop-filter: blur(14px);
+}
+.g-tour .btn { border-radius: 999px; min-width: 44px; padding: 0; }
+.g-tour { position: relative; overflow: hidden; }
+.g-tour__count { font-size: 13px; min-width: 76px; text-align: center; }
+.g-tour__bar { position: absolute; left: 18px; right: 18px; bottom: 2px; height: 2px; background: var(--line); border-radius: 2px; }
+.g-tour__bar span { display: block; height: 100%; background: var(--ember); transform-origin: left; transition: scale var(--t-slow) var(--ease); border-radius: 2px; }
+.g-plaque__seen { margin-left: auto; font-size: 11px; color: var(--muted); }
+.g-plaque--finale { border-color: rgba(200, 29, 46, 0.6); box-shadow: 0 0 60px -20px rgba(200, 29, 46, 0.6); }
+.g-plaque--finale .g-plaque__title { font-size: 20px; }
+.g-piece.is-seen .g-piece__card .mono { color: #7a1520; }
+
+.g-map {
+  width: 120px; height: auto; max-height: 200px; flex: none;
+  border: 1px solid var(--line); border-radius: var(--r-lg); background: rgba(19, 14, 16, 0.82); backdrop-filter: blur(14px); padding: 6px;
+}
+.g-map__hall { fill: rgba(245, 240, 241, 0.04); stroke: rgba(245, 240, 241, 0.25); stroke-width: 14; }
+.g-map__piece { fill: rgba(245, 240, 241, 0.45); cursor: pointer; }
+.g-map__piece:hover { fill: var(--ember); }
+.g-map__piece.is-seen { fill: rgba(255, 92, 106, 0.55); }
+.g-map__piece.is-focus { fill: var(--ember); }
+.g-map__view { fill: rgba(255, 92, 106, 0.22); }
+.g-map__cam { fill: var(--ember); }
+
+.g-hint {
+  position: absolute; left: 50%; top: 50%; z-index: 2; translate: -50% -50%; pointer-events: none;
+  padding: 10px 16px; border-radius: 999px; border: 1px solid var(--line); background: rgba(6, 4, 5, 0.75); backdrop-filter: blur(8px);
+  font-size: 12px; color: var(--text); letter-spacing: 0.06em; white-space: nowrap;
+  transition: opacity var(--t-slow) ease;
+}
+.g-hint.is-gone { opacity: 0; }
+
+@media (max-width: 860px) {
+  .g-hud--top { flex-wrap: wrap; }
+  .g-zones { order: 2; width: 100%; }
+  .g-map { display: none; }
+}
+@media (max-width: 767px) {
+  .g-hud { padding-inline: var(--pad); }
+  .g-hud--bottom { flex-wrap: wrap; gap: var(--s1); }
+  .g-plaque { flex: 1 1 100%; padding: 12px var(--s2); }
+  .g-plaque__title { font-size: 18px; margin-bottom: 12px; }
+  .g-tour { margin: 0 auto; }
+  .g-hint { white-space: normal; text-align: center; width: max-content; max-width: 80%; }
+}
+.g-piece--end .g-piece__card { display: none; } /* the finale button takes its place */

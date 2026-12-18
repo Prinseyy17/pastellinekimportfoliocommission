@@ -1,0 +1,10 @@
+.cursor-hint {
+  position: fixed; top: 0; left: 0; z-index: 200; pointer-events: none;
+  padding: 6px 12px; border-radius: 999px; white-space: nowrap;
+  background: rgba(200, 29, 46, 0.94); color: var(--text);
+  font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase;
+  box-shadow: 0 8px 24px -8px rgba(0, 0, 0, 0.8);
+  opacity: 0; scale: 0.85; transform-origin: top left;
+  transition: opacity 140ms ease, scale 180ms var(--ease);
+}
+.cursor-hint.is-on { opacity: 1; scale: 1; }

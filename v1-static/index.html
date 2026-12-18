@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>KLEO — Designer &amp; Photographer</title>
+  <meta name="description" content="Portfolio of KLEO: design thinking, logo design, creative photography, social media, posters, shirts and photobooth layouts.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600&family=Syne:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- ============ 1. HEADER ============ -->
+  <header class="site-header" id="top">
+    <div class="container header__inner">
+      <a class="wordmark" href="#top">KLEO</a>
+      <nav class="header__nav" aria-label="Primary">
+        <a href="#work">Work</a>
+        <a href="#disciplines">Disciplines</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <a class="btn btn--primary header__cta" href="#contact">Start a Project</a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu-overlay">
+        <span class="mono">Menu</span><span class="menu-toggle__icon" aria-hidden="true">≡</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Mobile menu overlay -->
+  <div class="menu-overlay" id="menu-overlay" hidden>
+    <nav class="menu-overlay__nav" aria-label="Mobile">
+      <a href="#work"><span class="mono">01</span>Work</a>
+      <a href="#disciplines"><span class="mono">02</span>Disciplines</a>
+      <a href="#about"><span class="mono">03</span>About</a>
+      <a href="#contact"><span class="mono">04</span>Contact</a>
+    </nav>
+    <a class="btn btn--primary btn--block" href="#contact">Start a Project</a>
+  </div>
+
+  <main id="main">
+    <!-- ================= HOME VIEW ================= -->
+    <div id="home-view">
+
+      <!-- ============ 2. HERO ============ -->
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="container grid hero__grid">
+          <div class="hero__copy">
+            <p class="eyebrow">(Portfolio — 2026) &nbsp;Multidisciplinary Designer &amp; Photographer</p>
+            <h1 class="hero__title" id="hero-title">Brands, images &amp; interfaces made with <em>intent</em>.</h1>
+            <p class="hero__intro">KLEO shapes identities, campaigns and photographs for people who want their work to feel considered. <br>From first sketch to final frame, every piece is built around a clear idea.</p>
+            <div class="hero__actions">
+              <a class="btn btn--primary" href="#work">View Selected Work <span aria-hidden="true">→</span></a>
+              <a class="link-ext" href="#contact">Contact KLEO <span aria-hidden="true">↗</span></a>
+            </div>
+          </div>
+
+          <div class="hero__previews" aria-label="Featured work">
+            <a class="preview preview--wide" href="#/work/design-thinking">
+              <div class="slot" data-slot="DT-01"></div>
+              <span class="preview__cap"><span class="mono">01</span> Design Thinking <span class="arrow" aria-hidden="true">→</span></span>
+            </a>
+            <a class="preview preview--a" href="#/work/logo-designs/stellaviva">
+              <div class="slot" data-slot="STELLAVIVA"></div>
+              <span class="preview__cap"><span class="mono">02</span> Logo — Stellaviva <span class="arrow" aria-hidden="true">→</span></span>
+            </a>
+            <a class="preview preview--b" href="#/work/creative-photography">
+              <div class="slot" data-slot="PH-01"></div>
+              <span class="preview__cap"><span class="mono">03</span> Photography <span class="arrow" aria-hidden="true">→</span></span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Bottom index strip (filled by script.js from the category data) -->
+        <nav class="index-strip" aria-label="Disciplines quick links">
+          <div class="container index-strip__inner" data-render="strip"></div>
+        </nav>
+      </section>
+
+      <!-- ============ 3. DISCIPLINES INDEX ============ -->
+      <section class="section" id="disciplines" aria-labelledby="disciplines-title">
+        <div class="container">
+          <header class="section-head">
+            <p class="eyebrow">Index / 07 Disciplines</p>
+            <h2 class="section-title" id="disciplines-title">Disciplines</h2>
+          </header>
+          <ol class="disc-list" data-render="disciplines"></ol>
+        </div>
+      </section>
+
+      <!-- ============ 4. SELECTED WORK ============ -->
+      <section class="section" id="work" aria-labelledby="work-title">
+        <div class="container">
+          <header class="section-head section-head--row">
+            <div>
+              <p class="eyebrow">Selected Work / 21 Assets</p>
+              <h2 class="section-title" id="work-title">Selected Work</h2>
+            </div>
+          </header>
+
+          <div class="work-bar">
+            <div class="filters" role="group" aria-label="Filter work by category">
+              <button type="button" class="chip" data-filter="all" aria-pressed="true">All</button>
+              <button type="button" class="chip" data-filter="design-thinking" aria-pressed="false">Design Thinking</button>
+              <button type="button" class="chip" data-filter="logo-designs" aria-pressed="false">Logo Designs</button>
+              <button type="button" class="chip" data-filter="creative-photography" aria-pressed="false">Creative Photography</button>
+              <button type="button" class="chip" data-filter="social-media-management" aria-pressed="false">Social Media</button>
+              <button type="button" class="chip" data-filter="poster-designs" aria-pressed="false">Posters</button>
+              <button type="button" class="chip" data-filter="shirt-designing" aria-pressed="false">Shirts</button>
+              <button type="button" class="chip" data-filter="photobooth-layout" aria-pressed="false">Photobooth</button>
+            </div>
+            <div class="layout-switch" role="group" aria-label="Layout">
+              <button type="button" data-layout="grid" aria-pressed="true">Grid</button>
+              <button type="button" data-layout="list" aria-pressed="false">List</button>
+            </div>
+          </div>
+
+          <div class="work-grid" id="work-grid">
+            <!-- Row 1 -->
+            <article class="card card--dt" data-cat="design-thinking">
+              <a class="card__link" href="#/work/design-thinking">
+                <div class="card__media media-dt">
+                  <div class="slot" data-slot="DT-01" data-fill></div>
+                  <div class="slot" data-slot="DT-02" data-fill></div>
+                  <div class="slot" data-slot="DT-03" data-fill></div>
+                </div>
+                <div class="card__meta">
+                  <span class="mono card__no">01</span>
+                  <h3 class="card__title">Design Thinking <span class="card__sub">UI &amp; Brand Making</span></h3>
+                  <span class="mono card__count">03 Assets</span>
+                  <span class="arrow" aria-hidden="true">→</span>
+                </div>
+              </a>
+            </article>
+
+            <article class="card card--lg" data-cat="logo-designs">
+              <a class="card__link" href="#/work/logo-designs">
+                <div class="card__media media-lg">
+                  <div class="slot slot--lead" data-slot="STELLAVIVA" data-fill></div>
+                  <div class="slot" data-slot="LG-02"></div>
+                  <div class="slot" data-slot="LG-03"></div>
+                  <div class="slot" data-slot="LG-04"></div>
+                </div>
+                <div class="card__meta">
+                  <span class="mono card__no">02</span>
+                  <h3 class="card__title">Logo Designs <span class="card__sub">Featuring Stellaviva</span></h3>
+                  <span class="mono card__count">04 Assets</span>
+                  <span class="arrow" aria-hidden="true">→</span>
+                </div>
+              </a>
+            </article>
+
+            <!-- Row 2 -->
+            <article class="card card--ph" data-cat="creative-photography">
+              <a class="card__link" href="#/work/creative-photography">
+                <div class="card__media media-ph">
+                  <div class="slot" data-slot="PH-01" data-fill></div>
+                  <div class="slot" data-slot="PH-02" data-fill></div>
+                  <div class="slot" data-slot="PH-03" data-fill></div>
+                  <div class="slot" data-slot="PH-04" data-fill></div>
+                  <div class="slot" data-slot="PH-05" data-fill></div>
+                  <div class="slot" data-slot="PH-06" data-fill></div>
+                </div>
+                <div class="card__meta">
+                  <span class="mono card__no">03</span>
+                  <h3 class="card__title">Creative Photography <span class="card__sub">Contact sheet</span></h3>
+                  <span class="mono card__count">06 Assets</span>
+                  <span class="arrow" aria-hidden="true">→</span>
+                </div>
+              </a>
+            </article>
+
+            <article class="card card--sm" data-cat="social-media-management">
+              <a class="card__link" href="#/work/social-media-management">
+                <div class="card__media media-sm">
+                  <div class="slot" data-slot="SM-01" data-fill></div>
+                  <div class="slot" data-slot="SM-02" data-fill></div>
+                  <div class="slot" data-slot="SM-03" data-fill></div>
+                </div>
+                <div class="card__meta">
+                  <span class="mono card__no">04</span>
+                  <h3 class="card__title">Social Media Management <span class="card__sub">Feed strip</span></h3>
+                  <span class="mono card__count">03 Assets</span>
+                  <span class="arrow" aria-hidden="true">→</span>
+                </div>
+              </a>
+            </article>
+
+            <!-- Row 3 -->
+            <article class="card card--ps" data-cat="poster-designs">
+              <a class="card__link" href="#/work/poster-designs">
+                <div class="card__media media-pair">
+                  <div class="slot" data-slot="PS-01"></div>
+                  <div class="slot" data-slot="PS-02"></div>
+                </div>
+                <div class="card__meta">
+                  <span class="mono card__no">05</span>
+                  <h3 class="card__title">Poster Designs</h3>
+                  <span class="mono card__count">02 Assets</span>
+                  <span class="arrow" aria-hidden="true">→</span>
+                </div>
+              </a>
+            </article>
+
+            <article class="card card--sh" data-cat="shirt-designing">
+              <a class="card__link" href="#/work/shirt-designing">
+                <div class="card__media media-pair">
+                  <div class="slot" data-slot="SH-01"></div>
+                  <div class="slot" data-slot="SH-02"></div>
+                </div>
+                <div class="card__meta">
+                  <span class="mono card__no">06</span>
+                  <h3 class="card__title">Shirt Designing</h3>
+                  <span class="mono card__count">02 Assets</span>
+                  <span class="arrow" aria-hidden="true">→</span>
+                </div>
+              </a>
+            </article>
+
+            <article class="card card--pb" data-cat="photobooth-layout">
+              <a class="card__link" href="#/work/photobooth-layout">
+                <div class="card__media media-pb">
+                  <div class="slot" data-slot="PB-01" data-fill></div>
+                </div>
+                <div class="card__meta">
+                  <span class="mono card__no">07</span>
+                  <h3 class="card__title">Photobooth Business Layout</h3>
+                  <span class="mono card__count">01 Asset</span>
+                  <span class="arrow" aria-hidden="true">→</span>
+                </div>
+              </a>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ 6. ABOUT ============ -->
+      <section class="section" id="about" aria-labelledby="about-title">
+        <div class="container grid about__grid">
+          <div class="about__portrait">
+            <div class="slot" data-slot="PORTRAIT"></div>
+          </div>
+          <div class="about__body">
+            <p class="eyebrow">About</p>
+            <h2 class="section-title" id="about-title">About KLEO</h2>
+            <p class="lead">KLEO is a multidisciplinary designer and photographer who treats every project as a problem worth understanding first. Her process starts in <a class="link-int" href="#/work/design-thinking">design thinking</a> — research, wireframes and brand systems — before it becomes a mark like the ones in her <a class="link-int" href="#/work/logo-designs">logo designs</a>.</p>
+            <p>She also plans and runs content calendars through <a class="link-int" href="#/work/social-media-management">social media management</a>, and brings the same eye for light and framing to her <a class="link-int" href="#/work/creative-photography">creative photography</a>. Posters, apparel and event layouts round out a practice built on clear ideas and careful craft.</p>
+
+            <ul class="tags" aria-label="Capabilities">
+              <li><a class="tag" href="#/work/design-thinking">UI Design</a></li>
+              <li><a class="tag" href="#/work/design-thinking">Brand Strategy</a></li>
+              <li><a class="tag" href="#/work/logo-designs">Logo &amp; Identity</a></li>
+              <li><a class="tag" href="#/work/creative-photography">Photography</a></li>
+              <li><a class="tag" href="#/work/social-media-management">Content Planning</a></li>
+              <li><a class="tag" href="#/work/poster-designs">Print &amp; Poster</a></li>
+              <li><a class="tag" href="#/work/shirt-designing">Apparel Graphics</a></li>
+              <li><a class="tag" href="#/work/photobooth-layout">Event Layouts</a></li>
+            </ul>
+
+            <!-- TODO: put the real resume file at resume.pdf (or change this link) -->
+            <a class="link-ext" href="resume.pdf" target="_blank" rel="noopener">Resume <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ 7. CONTACT ============ -->
+      <section class="section section--contact" id="contact" aria-labelledby="contact-title">
+        <div class="container grid contact__grid">
+          <div class="contact__info">
+            <p class="eyebrow">Contact</p>
+            <h2 class="contact__title" id="contact-title">Start a project</h2>
+            <p class="muted">Briefs, collaborations, or a quick hello — replies within two working days.</p>
+            <div class="email-row">
+              <!-- TODO: replace with KLEO's real address (also update EMAIL in script.js) -->
+              <a class="email-link" href="mailto:hello@kleoxd.com" data-email>hello@kleoxd.com</a>
+              <button type="button" class="btn btn--ghost btn--sm" data-copy-email>Copy Email</button>
+            </div>
+            <!-- TODO: replace with KLEO's profile URLs -->
+            <ul class="social-list">
+              <li><a class="link-ext" href="https://www.instagram.com/" target="_blank" rel="noopener">Instagram <span aria-hidden="true">↗</span></a></li>
+              <li><a class="link-ext" href="https://www.behance.net/" target="_blank" rel="noopener">Behance <span aria-hidden="true">↗</span></a></li>
+              <li><a class="link-ext" href="https://www.linkedin.com/" target="_blank" rel="noopener">LinkedIn <span aria-hidden="true">↗</span></a></li>
+              <li><a class="link-ext" href="https://www.facebook.com/" target="_blank" rel="noopener">Facebook <span aria-hidden="true">↗</span></a></li>
+            </ul>
+          </div>
+
+          <form class="contact-form" id="contact-form" novalidate>
+            <div class="field">
+              <label for="f-name" class="mono">Name</label>
+              <input id="f-name" name="name" type="text" autocomplete="name" required>
+            </div>
+            <div class="field">
+              <label for="f-email" class="mono">Email</label>
+              <input id="f-email" name="email" type="email" autocomplete="email" required>
+            </div>
+            <div class="field">
+              <label for="f-message" class="mono">Message</label>
+              <textarea id="f-message" name="message" rows="6" required></textarea>
+            </div>
+            <div class="form-foot">
+              <button type="submit" class="btn btn--primary">Send Message</button>
+              <p class="form-status mono" role="status" aria-live="polite"></p>
+            </div>
+          </form>
+        </div>
+      </section>
+    </div>
+
+    <!-- ================= CATEGORY / CASE STUDY VIEW (rendered by script.js) ================= -->
+    <div id="detail-view" hidden></div>
+  </main>
+
+  <!-- ============ 8. FOOTER ============ -->
+  <footer class="site-footer">
+    <div class="container footer__top">
+      <nav class="footer__nav" aria-label="Footer">
+        <a href="#top">Top</a>
+        <a href="#work">Work</a>
+        <a href="#disciplines">Disciplines</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <ul class="footer__social">
+        <li><a href="https://www.instagram.com/" target="_blank" rel="noopener">Instagram ↗</a></li>
+        <li><a href="https://www.behance.net/" target="_blank" rel="noopener">Behance ↗</a></li>
+        <li><a href="https://www.linkedin.com/" target="_blank" rel="noopener">LinkedIn ↗</a></li>
+        <li><a href="https://www.facebook.com/" target="_blank" rel="noopener">Facebook ↗</a></li>
+      </ul>
+      <p class="mono muted">© 2026 KLEO</p>
+    </div>
+    <a class="footer__wordmark" href="#top" aria-label="Back to top">KLEO</a>
+  </footer>
+
+  <!-- ============ LIGHTBOX ============ -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Image viewer" hidden>
+    <div class="lightbox__bar">
+      <span class="mono lightbox__title" data-lb-title></span>
+      <span class="mono lightbox__counter" data-lb-counter>01 / 01</span>
+      <button type="button" class="lightbox__close mono" data-lb-close>Close ✕</button>
+    </div>
+    <div class="lightbox__stage" data-lb-stage></div>
+    <div class="lightbox__nav">
+      <button type="button" class="mono" data-lb-prev>← Prev</button>
+      <button type="button" class="mono" data-lb-next>Next →</button>
+    </div>
+  </div>
+
+  <div class="toast mono" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
