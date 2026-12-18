@@ -8,6 +8,17 @@ npm run dev      # http://localhost:4185
 npm run build    # static site in dist/ — upload that folder anywhere
 ```
 
+## Deploying (GitHub Pages)
+Live site: https://prinseyy17.github.io/pastellinekimportfoliocommission/
+
+```
+npm run deploy           # build, publish the site, push committed source to in-development
+npm run deploy:site      # build and publish the site only
+npm run deploy -- --dry-run   # build and check, push nothing
+```
+Commit your changes first so the source branch matches the site. The script stops
+before publishing anything if the build fails. Pages updates within about a minute.
+
 ## Opening it
 The `index.html` in this folder is Vite's source page: opening it directly (or with
 Live Server) shows a blank page. Use one of these instead:
