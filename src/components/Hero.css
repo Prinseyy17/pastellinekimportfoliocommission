@@ -82,6 +82,6 @@
 }
 
 /* One short name: set it big, with the handle underneath */
-.hero__title--solo { font-size: clamp(72px, 9.2vw, 170px); margin-bottom: var(--s2); }
+.hero__title--solo { font-family: var(--f-brand); font-weight: 900; letter-spacing: -0.01em; font-size: clamp(72px, 9.2vw, 170px); margin-bottom: var(--s2); }
 .hero__handle { text-transform: none; color: var(--ember); font-size: 13px; letter-spacing: 0.18em; margin-bottom: var(--s4); }
 @media (max-width: 767px) { .hero__title--solo { font-size: clamp(56px, 19vw, 140px); } }

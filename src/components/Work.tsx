@@ -15,7 +15,7 @@ const PLATES: Plate[] = CATEGORIES.flatMap((c) => c.assets.map((a, index) => ({ 
 
 function matches({ c, a }: Plate, q: string) {
   if (!q) return true;
-  return [a.code, a.title, a.file, c.title, c.subtitle, ...c.keywords].some((s) => s.toLowerCase().includes(q));
+  return [a.code, a.title, a.caption ?? "", a.file, c.title, c.subtitle, ...c.keywords].some((s) => s.toLowerCase().includes(q));
 }
 
 interface WallProps {
@@ -120,6 +120,7 @@ function PlateCard({ plate: { c, a, index }, seen, onOpen }: { plate: Plate; see
           {a.title} <span className="arr arr--ext" aria-hidden="true">↗</span>
         </button>
       </figcaption>
+      {a.caption && <p className="plate__desc">{a.caption}</p>}
     </figure>
   );
 }
@@ -246,7 +247,7 @@ export function ShirtSpecs({ asset, href, onOpen }: { asset: Asset; href?: strin
   return (
     <div className="brief-card brief-card--compact" style={{ aspectRatio: `${asset.w} / ${asset.h}` }}>
       <dl>
-        <div><dt>Placement</dt><dd>{asset.code === "SH-02" ? "Front: small chest crest · Back: full print" : "Centre chest / full back"}</dd></div>
+        <div><dt>Placement</dt><dd>{asset.code === "SH-01" ? "Front: small chest crest · Back: full print" : "Centre chest / full back"}</dd></div>
         <div><dt>Print</dt><dd>Screen / DTF · 1–2 colours on navy</dd></div>
       </dl>
       <BriefCta href={href} onOpen={onOpen} label="Open Detail" />

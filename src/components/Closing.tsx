@@ -34,15 +34,25 @@ export function Biography() {
         <div className="about__body">
           <div className="prose">
             <p className="about__lead">
-              KLEO is a multidisciplinary designer and photographer who starts every project by understanding the
-              problem. That habit shows in her <a href="#/work/design-thinking">design thinking</a> work — like
-              Stellaviva, a student job platform she helped take from research to brand and UI — and in the
-              clean, purposeful marks of her <a href="#/work/logo-designs">logo designs</a>.
+              Meet Kleo. It’s not her real name (the government knows her as Hazel Ann Gila), but it’s very much her.
             </p>
             <p>
-              She plans and designs content through <a href="#/work/social-media-management">social media management</a>,
-              and brings the same eye for light and framing to her <a href="#/work/creative-photography">creative photography</a>.
-              Posters, class shirts and photobooth layouts round out a practice built on clear ideas and careful craft.
+              She makes designs, takes photos and whatever else feels like her. You’ll notice there’s no fixed
+              aesthetic here, because she’s a bit of chaos and a mix of everything. She likes it that way. When she
+              designs, she figures out the theme first, then checks that it actually matches the project visually.
+            </p>
+            <p>
+              The one she really wants you to see is <a href="#/work/design-thinking">Stellaviva</a>, a design thinking
+              project for a uni course: a job platform for students. Kleo was the lead and the mastermind. She did the
+              research, logo, app screens in Figma, design deck and slides. The research and the design both turned
+              out successful, and yeah, she’s proud of that one.
+            </p>
+            <p>
+              There’s also <a href="#/work/logo-designs">logo designs</a>,{" "}
+              <a href="#/work/social-media-management">social media management</a>,{" "}
+              <a href="#/work/creative-photography">creative photography</a>,{" "}
+              <a href="#/work/poster-designs">posters</a>, <a href="#/work/shirt-designing">class shirts</a> and{" "}
+              <a href="#/work/photobooth-layout">photobooth layouts</a>. Different vibes, same author.
             </p>
           </div>
           <ul className="tags" aria-label="Capabilities">

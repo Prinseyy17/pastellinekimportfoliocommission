@@ -42,6 +42,7 @@
 .lb-zone:focus-visible { outline: none; }
 .lb-zone:focus-visible .lb-zone__arrow { outline: 2px solid var(--ember); outline-offset: 3px; }
 
+.lightbox__caption { max-width: 70ch; margin: 0 auto var(--s2); text-align: center; font-size: 16px; line-height: 1.5; }
 .lightbox__foot { display: flex; justify-content: space-between; gap: var(--s2); padding-top: var(--s2); border-top: 1px solid var(--line); text-transform: none; }
 
 @media (prefers-reduced-motion: no-preference) {

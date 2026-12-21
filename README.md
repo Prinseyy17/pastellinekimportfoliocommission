@@ -16,7 +16,7 @@ can be hosted anywhere that serves files.
 - **Details:**
   - an intro screen and a "seen" count for viewed pieces
   - flip cards and cursor hints
-  - an animated autumn background
+  - an animated red-swirl background
 - **Accessible:** responsive from phone to desktop, keyboard friendly, and calmer for
   visitors who turn off animations.
 
@@ -58,4 +58,4 @@ v1-static/      earlier static version
 ```
 
 ## Credits
-Background footage from [Pexels](https://www.pexels.com/video/854519/), used under the Pexels licence.
+Background footage from a [Pinterest pin](https://ph.pinterest.com/pin/781304235388711475/); original creator unknown.

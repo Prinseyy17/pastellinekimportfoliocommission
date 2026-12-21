@@ -21,6 +21,8 @@ export interface Asset {
   slug: string;
   folder: string;
   fit: Fit;
+  /** KLEO's own description of the piece, shown under the image. */
+  caption?: string;
 }
 
 export interface Category {
@@ -45,8 +47,8 @@ export const FILTERS: { id: FilterId; label: string }[] = [
 ];
 
 const asset = (folder: string, fit: Fit) =>
-  (code: string, file: string, w: number, h: number, title: string, slug = code.toLowerCase()): Asset =>
-    ({ code, file, w, h, title, slug, folder, fit });
+  (code: string, file: string, w: number, h: number, title: string, caption?: string, slug = code.toLowerCase()): Asset =>
+    ({ code, file, w, h, title, slug, folder, fit, caption });
 
 const dt = asset("design-thinking", "cover");
 const lg = asset("logo-designs", "contain");
@@ -67,7 +69,7 @@ export const CATEGORIES: Category[] = [
     keywords: ["ui", "ux", "app", "brand", "stellaviva", "case study", "process", "mati", "job platform"],
     brief: {
       goal: "Give MATI students one calm place to find part-time work and internships, with a dashboard and search that fit around their schedule and wellbeing.",
-      role: "UI & brand design in a team of three",
+      role: "Project lead — research, logo, Figma app screens, design deck and slides",
       deliverables: ["Brand identity — “The Art of Becoming”", "Home dashboard & job browse UI", "Team and pitch deck"],
     },
     tags: [
@@ -76,9 +78,12 @@ export const CATEGORIES: Category[] = [
       { label: "Pitch Deck", to: "poster-designs" },
     ],
     assets: [
-      dt("DT-01", "Screenshot (57).png", 1920, 1080, "Home + Browse Jobs"),
-      dt("DT-02", "Screenshot (58).png", 1920, 1080, "Meet the Team"),
-      dt("DT-03", "Screenshot (60).png", 1920, 1080, "Stellaviva — The Art of Becoming"),
+      dt("DT-01", "Screenshot (60).png", 1920, 1080, "Stellaviva — first slide",
+        "The first slide of my Design Thinking project, STELLAVIVA, a job platform exclusively for students."),
+      dt("DT-02", "Screenshot (57).png", 1920, 1080, "Figma prototype preview",
+        "A preview of the app’s Figma prototype."),
+      dt("DT-03", "Screenshot (58).png", 1920, 1080, "Meet the team",
+        "Another design I’m proud of: meet the team, as character cards."),
     ],
   },
   {
@@ -100,10 +105,14 @@ export const CATEGORIES: Category[] = [
       { label: "Print", to: "poster-designs" },
     ],
     assets: [
-      lg("STELLAVIVA", "STELLAVIVA.png", 1920, 1080, "Stellaviva — primary mark", "stellaviva"),
-      lg("LG-02", "Screenshot 2026-12-17 164811.png", 1137, 637, "Logo 02"),
-      lg("LG-03", "Screenshot 2026-12-17 170527.png", 1152, 793, "Logo 03"),
-      lg("LG-04", "458688795_122115753674447048_7186029934264508626_n.jpg", 960, 960, "Logo 04"),
+      lg("STELLAVIVA", "STELLAVIVA.png", 1920, 1080, "Stellaviva logo",
+        "The Stellaviva logo, rendered by me to match the app’s theme.", "stellaviva"),
+      lg("LG-02", "Screenshot 2026-12-17 164811.png", 1137, 637, "Stellaviva — final logo",
+        "The Stellaviva logo, rendered by me to match the app’s theme."),
+      lg("LG-03", "458688795_122115753674447048_7186029934264508626_n.jpg", 960, 960, "Class logo",
+        "Our class logo, also rendered by me."),
+      lg("LG-04", "Screenshot 2026-12-17 170527.png", 1152, 793, "TUW logo",
+        "A logo I made for our other design project, a makeup printer. TUW stands for Tanging Unica Wangis, Tagalog for roughly “one-of-a-kind likeness.”"),
     ],
   },
   {
@@ -125,12 +134,16 @@ export const CATEGORIES: Category[] = [
       { label: "Event", to: "photobooth-layout" },
     ],
     assets: [
-      ph("PH-01", "IMG_6034.JPG", 2400, 1600, "Photo 01"),
-      ph("PH-02", "921266987_2063094787663508_5209009948637006403_n.jpg", 2400, 1348, "Photo 02"),
-      ph("PH-03", "932183519_1366656565442116_2654846469448667191_n.png", 1368, 768, "Photo 03"),
-      ph("PH-04", "933088046_1486248153607277_3103479524006156035_n.png", 1672, 941, "Photo 04"),
-      ph("PH-05", "494356254_560929657043106_8023807324012327340_n.jpg", 2048, 1150, "Photo 05"),
-      ph("PH-06", "494356483_1740061403387102_8890785087431161433_n.jpg", 2048, 1150, "Photo 06"),
+      ph("PH-01", "494356483_1740061403387102_8890785087431161433_n.jpg", 2048, 1150, "Faith", "This is Faith. The photo captures her personality: a clown with a bit of chaos."),
+      ph("PH-02", "494356254_560929657043106_8023807324012327340_n.jpg", 2048, 1150, "Faith, in motion", "This is Faith. The photo captures her personality: a clown with a bit of chaos."),
+      ph("PH-03", "921266987_2063094787663508_5209009948637006403_n.jpg", 2400, 1348, "Matthew & Yuan",
+        "A candid of two friends, Matthew and Yuan."),
+      ph("PH-04", "932183519_1366656565442116_2654846469448667191_n.png", 1368, 768, "Yuan",
+        "Yuan wanted to be a model, so he became my subject. This one captures his vibe."),
+      ph("PH-05", "933088046_1486248153607277_3103479524006156035_n.png", 1672, 941, "Yuan on the staircase",
+        "Yuan again, on the staircase, listening to music."),
+      ph("PH-06", "IMG_6034.JPG", 2400, 1600, "Mushrif Park",
+        "The quiet vibe of the trees in Mushrif Park: the way they align, close but not close enough."),
     ],
   },
   {
@@ -152,9 +165,9 @@ export const CATEGORIES: Category[] = [
       { label: "Poster", to: "poster-designs" },
     ],
     assets: [
-      sm("SM-01", "b5659221-6d23-4aaa-930e-218157552187.png", 684, 886, "Post 01"),
-      sm("SM-02", "957151997_2252274685388443_7947671314924881462_n.png", 607, 841, "Post 02"),
-      sm("SM-03", "471949914_122134464920447048_7440469158539972574_n.jpg", 940, 788, "Post 03"),
+      sm("SM-01", "b5659221-6d23-4aaa-930e-218157552187.png", 684, 886, "Social post 01", "A preview of my social media management."),
+      sm("SM-02", "957151997_2252274685388443_7947671314924881462_n.png", 607, 841, "Social post 02", "A preview of my social media management."),
+      sm("SM-03", "471949914_122134464920447048_7440469158539972574_n.jpg", 940, 788, "Social post 03", "A preview of my social media management."),
     ],
   },
   {
@@ -176,8 +189,10 @@ export const CATEGORIES: Category[] = [
       { label: "Campaign", to: "social-media-management" },
     ],
     assets: [
-      ps("PS-01", "Screenshot 2026-12-17 170114.png", 684, 1044, "TUW Cosmetics — The Future of Makeup"),
-      ps("PS-02", "Screenshot 2026-12-17 170247.png", 754, 1078, "Poster 02"),
+      ps("PS-01", "Screenshot 2026-12-17 170114.png", 684, 1044, "TUW poster",
+        "A poster I designed for TUW."),
+      ps("PS-02", "Screenshot 2026-12-17 170247.png", 754, 1078, "18th birthday invite",
+        "The invite I made for my 18th birthday."),
     ],
   },
   {
@@ -199,8 +214,10 @@ export const CATEGORIES: Category[] = [
       { label: "Print", to: "poster-designs" },
     ],
     assets: [
-      sh("SH-01", "Screenshot 2026-12-17 171316.png", 1918, 1078, "Shirt 01"),
-      sh("SH-02", "Screenshot (59).png", 1920, 1080, "KLEO Seniors 2025 — front & back"),
+      sh("SH-01", "Screenshot (59).png", 1920, 1080, "Batch shirt",
+        "Our batch shirt for our last day of high school, designed by me."),
+      sh("SH-02", "Screenshot 2026-12-17 171316.png", 1918, 1078, "Sweater-to-bag",
+        "Another design project: a sweater that transforms into a bag."),
     ],
   },
   {
@@ -222,7 +239,8 @@ export const CATEGORIES: Category[] = [
       { label: "Logo", to: "logo-designs" },
     ],
     assets: [
-      pb("PB-01", "958280092_1752401566314547_9056198827353488258_n.png", 1024, 768, "Rockify Mini Photobooth"),
+      pb("PB-01", "958280092_1752401566314547_9056198827353488258_n.png", 1024, 768, "Rockify Mini Photobooth",
+        "A preview of the photobooth business I managed."),
     ],
   },
 ];
@@ -232,8 +250,8 @@ export const PORTRAIT: Asset = {
   slug: "portrait", folder: "about", fit: "cover",
 };
 
-/* Contact details — TODO: replace with KLEO's real address and profiles */
-export const EMAIL = "hello@kleoxd.com";
+/* Contact details — TODO: social profile links */
+export const EMAIL = "pastellinekim@gmail.com";
 export const SOCIALS = [
   { label: "Instagram", href: "https://www.instagram.com/" },
   { label: "Behance", href: "https://www.behance.net/" },
@@ -270,7 +288,7 @@ export function searchCategory(cat: Category, query: string): { match: boolean; 
   const q = query.trim().toLowerCase();
   if (!q) return { match: true, hits: [] };
   const hits = cat.assets.filter((a) =>
-    [a.code, a.file, a.title].some((s) => s.toLowerCase().includes(q)));
+    [a.code, a.file, a.title, a.caption ?? ""].some((s) => s.toLowerCase().includes(q)));
   const catLevel = [cat.title, cat.subtitle, cat.slug, ...cat.keywords].some((s) => s.toLowerCase().includes(q));
   return { match: catLevel || hits.length > 0, hits: catLevel ? [] : hits };
 }

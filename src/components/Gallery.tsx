@@ -401,6 +401,7 @@ export function Gallery() {
           <div className="g-plaque" aria-live="polite">
             <p className="mono g-plaque__meta">{current.cat.no} · {current.cat.title} · {current.asset.code}</p>
             <p className="g-plaque__title">{current.asset.title}</p>
+            {current.asset.caption && <p className="g-plaque__caption">{current.asset.caption}</p>}
             <div className="g-plaque__actions">
               <button type="button" className="btn btn--primary btn--sm" onClick={() => setBox({ slug: current.cat.slug, index: current.index })}>
                 View larger

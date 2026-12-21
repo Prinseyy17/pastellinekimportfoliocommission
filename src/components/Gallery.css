@@ -114,6 +114,7 @@
 }
 .g-plaque__meta { font-size: 11px; color: var(--ember); letter-spacing: 0.08em; text-transform: uppercase; }
 .g-plaque__title { font: 700 22px/1.2 var(--f-display); letter-spacing: -0.01em; margin: 6px 0 var(--s2); }
+.g-plaque__caption { margin: -4px 0 var(--s2); font-size: 15px; line-height: 1.5; color: var(--muted); }
 .g-plaque__actions { display: flex; align-items: center; gap: var(--s3); flex-wrap: wrap; }
 
 .g-tour {

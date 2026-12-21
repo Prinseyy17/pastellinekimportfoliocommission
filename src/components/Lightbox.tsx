@@ -115,6 +115,7 @@ export function Lightbox({ category, index, onIndex, onClose }: Props) {
         </button>
       </div>
 
+      {a.caption && <p className="lightbox__caption">{a.caption}</p>}
       <div className="lightbox__foot mono">
         <span>{a.title}</span>
         <span className="lightbox__seen" title="Pieces you have opened so far">{pad(seen.size)} / {TOTAL_ASSETS} seen</span>
