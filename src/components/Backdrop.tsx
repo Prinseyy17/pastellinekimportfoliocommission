@@ -1,9 +1,13 @@
 import { useEffect, useRef } from "react";
 import { useReducedMotion } from "../hooks/motion";
+import clip from "../assets/backdrop/autumn-river.mp4?url";
 import "./Backdrop.css";
 
 /**
- * Autumn-light backdrop: sunlit leaves drifting over dark water, behind everything.
+ * Autumn-light backdrop: footage of golden leaves in a river (Pexels 854519, free licence),
+ * under a brown-black tint, with a few coded leaves drifting over it. The coded light shows
+ * until the video can play, and stays if it can't.
+ * The video pauses while the tab is hidden; under reduced motion it holds one still frame.
  * Dappled light is CSS; the leaves are a small canvas that draws ~30 frames a second,
  * pauses while the tab is hidden, and becomes one still frame under reduced motion.
  */
@@ -63,9 +67,31 @@ function drawLeaf(ctx: CanvasRenderingContext2D, l: Leaf, t: number) {
   ctx.restore();
 }
 
+function useBackdropVideo(reduced: boolean) {
+  const video = useRef<HTMLVideoElement>(null);
+  useEffect(() => {
+    const v = video.current;
+    if (!v) return;
+    const ready = () => v.classList.add("is-ready");
+    v.addEventListener("loadeddata", ready);
+    if (v.readyState >= 2) ready();
+    if (reduced) { v.pause(); return () => v.removeEventListener("loadeddata", ready); }
+    const play = () => { if (!document.hidden) v.play().catch(() => {}); };
+    const onVis = () => (document.hidden ? v.pause() : play());
+    play();
+    document.addEventListener("visibilitychange", onVis);
+    return () => {
+      v.removeEventListener("loadeddata", ready);
+      document.removeEventListener("visibilitychange", onVis);
+    };
+  }, [reduced]);
+  return video;
+}
+
 export function Backdrop() {
   const canvas = useRef<HTMLCanvasElement>(null);
   const reduced = useReducedMotion();
+  const video = useBackdropVideo(reduced);
 
   useEffect(() => {
     const cv = canvas.current;
@@ -78,7 +104,8 @@ export function Backdrop() {
       w = window.innerWidth; h = window.innerHeight;
       cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      const count = Math.round(Math.min(26, Math.max(10, (w * h) / 60000)));
+      // The footage already carries most of the leaves; a few coded ones add depth in front.
+      const count = Math.round(Math.min(14, Math.max(6, (w * h) / 110000)));
       leaves = Array.from({ length: count }, () => makeLeaf(w, h, true)).sort((a, b) => a.z - b.z);
     };
     resize();
@@ -125,6 +152,18 @@ export function Backdrop() {
       <div className="backdrop__light backdrop__light--a" />
       <div className="backdrop__light backdrop__light--b" />
       <div className="backdrop__water" />
+      <video
+        ref={video}
+        className="backdrop__video"
+        src={clip}
+        muted
+        loop
+        playsInline
+        preload={reduced ? "metadata" : "auto"}
+        autoPlay={!reduced}
+        disablePictureInPicture
+        tabIndex={-1}
+      />
       <canvas ref={canvas} className="backdrop__leaves" />
       <div className="backdrop__tint" />
     </div>

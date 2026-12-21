@@ -75,7 +75,7 @@
 }
 @media (max-width: 767px) {
   .hero { padding-top: var(--s5); }
-  .hero__title { font-size: clamp(52px, 17vw, 84px); }
+  .hero__title { font-size: clamp(40px, 13.6vw, 84px); }
   .hero__intro { font-size: 16px; }
   .hero__actions .btn { flex: 1 1 auto; }
   .hero__strip { margin-top: var(--s6); }

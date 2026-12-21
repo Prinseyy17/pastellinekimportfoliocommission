@@ -2,7 +2,7 @@
 .monograph { display: grid; grid-template-columns: var(--rail-w) minmax(0, 1fr); }
 .monograph__body { min-width: 0; border-left: 1px solid var(--line); }
 
-.index-rail { position: relative; }
+.index-rail { position: relative; background: rgba(10, 7, 6, 0.55); }
 .index-rail__inner {
   position: sticky; top: var(--header-h);
   height: calc(100svh - var(--header-h)); overflow-y: auto; scrollbar-width: none;
