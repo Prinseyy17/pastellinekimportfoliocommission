@@ -189,7 +189,7 @@ export function Footer() {
       >
         KLEO
       </a>
-      <p className="mono muted footer__copy">© 2026 KLEO</p>
+      <p className="mono muted footer__copy">© 2026 KLEO · @kleoxd</p>
     </footer>
   );
 }

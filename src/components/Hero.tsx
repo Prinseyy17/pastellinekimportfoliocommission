@@ -4,7 +4,7 @@ import { useMagnetic } from "../hooks/motion";
 import { FlipFrame, Slot } from "./ui";
 import "./Hero.css";
 
-const LINES = ["KLEO", "@kleoxd"];
+const LINES = ["KLEO"];
 const lead = getCategory("logo-designs")!.assets[0];
 
 export function Hero({ onFilter }: { onFilter: (f: FilterId) => void }) {
@@ -22,13 +22,14 @@ export function Hero({ onFilter }: { onFilter: (f: FilterId) => void }) {
       <div className="hero__grid">
         <div className="hero__copy">
           <p className="eyebrow hero__eyebrow"><span className="hero__ex">Exhibition 001</span> / Selected work</p>
-          <h1 id="hero-title" className="display hero__title" aria-label="KLEO">
+          <h1 id="hero-title" className="display hero__title hero__title--solo" aria-label="KLEO">
             {LINES.map((line, i) => (
               <span className="hero__line" key={line} aria-hidden="true">
                 <span className="hero__line-inner" style={{ "--i": i } as CSSProperties}>{line}</span>
               </span>
             ))}
           </h1>
+          <p className="mono hero__handle">@kleoxd</p>
           <p className="hero__intro">
             A multidisciplinary practice in design, image and print, presented as a catalogue of selected works.
           </p>

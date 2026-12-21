@@ -42,14 +42,14 @@
 .footer__label, .footer__top-link { font-size: 10px; letter-spacing: 0.14em; color: var(--muted); }
 .footer__top-link { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; }
 .footer__top-link:hover { color: var(--ember); }
-.footer__copy { text-align: center; font-size: 10px; padding: var(--s2) 0; }
+.footer__copy { text-transform: none; text-align: center; font-size: 10px; padding: var(--s2) 0; }
 .footer__nav, .footer__social { display: flex; flex-wrap: wrap; gap: 0 var(--s3); font-size: 14px; }
 .footer__nav .u-link, .footer__social .u-link { min-height: 44px; align-items: center; color: var(--muted); background-position: 0 75%, 0 75%; }
 .footer__nav .u-link:hover, .footer__social .u-link:hover { color: var(--ember); }
 .footer__mark {
   display: block; text-align: center; white-space: nowrap;
   margin: var(--s6) auto calc(-0.16em); padding: 0 var(--pad); max-width: var(--max);
-  font: 800 calc((min(100vw, var(--max)) - 2 * var(--pad)) / 13.6)/0.85 var(--f-display); letter-spacing: -0.04em;
+  font: 800 calc((min(100vw, var(--max)) - 2 * var(--pad)) / 5.1)/0.85 var(--f-display); letter-spacing: -0.04em;
   color: transparent;
   background: linear-gradient(180deg, rgba(245, 240, 241, 0.11), rgba(200, 29, 46, 0.04)); -webkit-background-clip: text; background-clip: text;
 }

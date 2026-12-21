@@ -69,3 +69,5 @@
 }
 @media (min-width: 861px) { .drawer { display: none; } }
 @media (max-width: 767px) { .wordmark { font-size: 15px; } }
+
+.wordmark__handle { margin-left: 6px; color: var(--muted); font: 500 11px/1 var(--f-mono); letter-spacing: 0.12em; text-transform: none; }

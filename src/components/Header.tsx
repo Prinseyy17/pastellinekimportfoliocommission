@@ -33,7 +33,7 @@ export function Header({ onHome }: { onHome: boolean }) {
     <>
       <header className="site-header">
         <div className="container site-header__inner">
-          <a className="wordmark" href="#top"><span className="star" aria-hidden="true">✱</span> KLEO</a>
+          <a className="wordmark" href="#top"><span className="star" aria-hidden="true">✱</span> KLEO <span className="wordmark__handle">@kleoxd</span></a>
           <nav className="site-nav" aria-label="Primary">
             {LINKS.map((l) => (
               <a key={l.id} href={l.href} className="site-nav__link" aria-current={active === l.id ? "true" : undefined}>

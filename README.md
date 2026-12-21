@@ -1,4 +1,4 @@
-# KLEO — Portfolio
+# KLEO (@kleoxd) — Portfolio
 
 React + TypeScript + Vite. Hash routes (`#/work/<category>`), no backend.
 
