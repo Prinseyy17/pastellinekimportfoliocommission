@@ -1,18 +1,14 @@
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { useMagnetic, useMediaQuery } from "../hooks/motion";
 import { Swap } from "./ui";
+import { SECTIONS } from "./sections";
+import { useActiveSection } from "../hooks/useActiveSection";
 import "./Header.css";
 
-const LINKS = [
-  { href: "#work", label: "Work", id: "work" },
-  { href: "#disciplines", label: "Disciplines", id: "disciplines" },
-  { href: "#about", label: "About", id: "about" },
-  { href: "#contact", label: "Contact", id: "contact" },
-];
+const LINKS = SECTIONS.map((s) => ({ href: `#${s.id}`, label: s.label, id: s.id }));
 
 export function Header({ onHome }: { onHome: boolean }) {
   const [open, setOpen] = useState(false);
-  const [active, setActive] = useState<string | null>(null);
   const desktop = useMediaQuery("(min-width: 861px)");
   const cta = useMagnetic<HTMLAnchorElement>(0.25);
   const toggle = useRef<HTMLButtonElement>(null);
@@ -31,22 +27,13 @@ export function Header({ onHome }: { onHome: boolean }) {
     return () => window.removeEventListener("keydown", onKey);
   }, [open]);
 
-  // Highlight the section in view
-  useEffect(() => {
-    if (!onHome) { setActive(null); return; }
-    const io = new IntersectionObserver(
-      (entries) => entries.forEach((e) => e.isIntersecting && setActive(e.target.id)),
-      { rootMargin: "-45% 0px -50% 0px" },
-    );
-    LINKS.forEach((l) => { const el = document.getElementById(l.id); if (el) io.observe(el); });
-    return () => io.disconnect();
-  }, [onHome]);
+  const active = useActiveSection(onHome);
 
   return (
     <>
       <header className="site-header">
         <div className="container site-header__inner">
-          <a className="wordmark" href="#top">KLEO</a>
+          <a className="wordmark" href="#top"><span className="star" aria-hidden="true">✱</span> KLEO</a>
           <nav className="site-nav" aria-label="Primary">
             {LINKS.map((l) => (
               <a key={l.id} href={l.href} className="site-nav__link" aria-current={active === l.id ? "true" : undefined}>
@@ -54,7 +41,12 @@ export function Header({ onHome }: { onHome: boolean }) {
               </a>
             ))}
           </nav>
-          <a ref={cta} className="btn btn--primary site-header__cta" href="#contact">Start a Project</a>
+          <div className="site-header__actions">
+            <a className="btn btn--ghost btn--sm site-header__hall" href="#/gallery" data-cursor="Walk in">
+              <span className="hall-glyph" aria-hidden="true">◇</span> 3D Hall
+            </a>
+            <a ref={cta} className="btn btn--primary btn--sm site-header__cta" href="#inquiry">Start a Project</a>
+          </div>
           <button
             ref={toggle}
             type="button"
@@ -86,7 +78,10 @@ export function Header({ onHome }: { onHome: boolean }) {
             </a>
           ))}
         </nav>
-        <a className="btn btn--primary drawer__cta" href="#contact">Start a Project</a>
+        <div className="drawer__actions">
+          <a className="btn btn--ghost drawer__cta" href="#/gallery">3D Hall</a>
+          <a className="btn btn--primary drawer__cta" href="#inquiry">Start a Project</a>
+        </div>
       </div>
     </>
   );

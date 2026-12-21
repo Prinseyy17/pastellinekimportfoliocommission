@@ -1,28 +1,17 @@
-import { useRef, type CSSProperties } from "react";
-import { CATEGORIES, getCategory, type FilterId } from "../data/portfolio";
-import { useMagnetic, useMediaQuery, useRubberband } from "../hooks/motion";
-import { Slot } from "./ui";
+import { type CSSProperties } from "react";
+import { CATEGORIES, TOTAL_ASSETS, getCategory, pad, type FilterId } from "../data/portfolio";
+import { useMagnetic } from "../hooks/motion";
+import { FlipFrame, Slot } from "./ui";
 import "./Hero.css";
 
-const LINES = ["Brands, images &", "interfaces made", "with intent."];
-
-const dt = getCategory("design-thinking")!;
-const lg = getCategory("logo-designs")!;
-const ph = getCategory("creative-photography")!;
-const PREVIEWS = [
-  { href: "#/work/design-thinking", asset: dt.assets[0], no: "01", label: "Design Thinking", cls: "preview--wide" },
-  { href: "#/work/logo-designs/stellaviva", asset: lg.assets[0], no: "02", label: "Logo — Stellaviva", cls: "preview--a" },
-  { href: "#/work/creative-photography", asset: ph.assets[0], no: "03", label: "Creative Photography", cls: "preview--b" },
-];
+const LINES = ["KLEO", "@kleoxd"];
+const lead = getCategory("logo-designs")!.assets[0];
 
 export function Hero({ onFilter }: { onFilter: (f: FilterId) => void }) {
   const cta = useMagnetic<HTMLAnchorElement>(0.25);
-  const strip = useRef<HTMLDivElement>(null);
-  const mobile = useMediaQuery("(max-width: 767px)");
-  useRubberband(strip, { axis: "x", enabled: mobile });
 
   const ticker = CATEGORIES.map((c) => (
-    <a key={c.slug} href="#work" className="ticker__item" onClick={() => onFilter(c.group)}>
+    <a key={c.slug} href="#plates" className="ticker__item" onClick={() => onFilter(c.group)}>
       <span className="mono">{c.no}</span>{c.title}
     </a>
   ));
@@ -30,41 +19,54 @@ export function Hero({ onFilter }: { onFilter: (f: FilterId) => void }) {
   return (
     <section className="hero" aria-labelledby="hero-title">
       <div className="hero__glow" aria-hidden="true" />
-      <div className="container grid hero__grid">
+      <div className="hero__grid">
         <div className="hero__copy">
-          <p className="eyebrow hero__eyebrow">Multidisciplinary Designer &amp; Photographer — Portfolio 2026</p>
-          <h1 id="hero-title" className="display hero__title" aria-label={LINES.join(" ")}>
+          <p className="eyebrow hero__eyebrow"><span className="hero__ex">Exhibition 001</span> / Selected work</p>
+          <h1 id="hero-title" className="display hero__title" aria-label="KLEO">
             {LINES.map((line, i) => (
               <span className="hero__line" key={line} aria-hidden="true">
-                <span className="hero__line-inner" style={{ "--i": i } as CSSProperties}>
-                  {i === 2 ? <>with <em>intent</em>.</> : line}
-                </span>
+                <span className="hero__line-inner" style={{ "--i": i } as CSSProperties}>{line}</span>
               </span>
             ))}
           </h1>
           <p className="hero__intro">
-            KLEO designs identities, interfaces and campaigns, and photographs the world around them.
-            Every piece starts from one clear idea and is carried through to the final frame.
+            A multidisciplinary practice in design, image and print, presented as a catalogue of selected works.
           </p>
           <div className="hero__actions">
-            <a ref={cta} className="btn btn--primary" href="#work">View Selected Work <span className="arr" aria-hidden="true">→</span></a>
-            <a className="u-link" href="#/gallery">Walk the gallery <span className="arr" aria-hidden="true">→</span></a>
-            <a className="u-link" href="#contact">Contact KLEO <span className="arr arr--ext" aria-hidden="true">↗</span></a>
+            <a ref={cta} className="btn btn--primary" href="#catalogue">
+              Enter Catalogue <span className="arr" aria-hidden="true">↓</span>
+            </a>
+            <a className="btn btn--ghost" href="#/gallery" data-cursor="Walk in">
+              <span className="hall-glyph" aria-hidden="true">◇</span> 3D Hall
+            </a>
           </div>
         </div>
 
-        <div className="hero__previews" ref={strip} aria-label="Featured work">
-          {PREVIEWS.map((p) => (
-            <a key={p.href} className={`preview ${p.cls}`} href={p.href} data-cursor="Open">
-              <Slot asset={p.asset} lead={p.asset.code === "STELLAVIVA"} eager className="preview__slot" />
-              <span className="preview__cap">
-                <span className="mono">{p.no}</span>{p.label}<span className="arr" aria-hidden="true">→</span>
-              </span>
+        <figure className="plate-frame hero__plate has-stretch">
+          <figcaption className="plate-frame__head mono">
+            <span>Exhibition plate 01</span><span>Fig. 01</span>
+          </figcaption>
+          <div className="plate-frame__media">
+            <FlipFrame
+              label="Stellaviva mat"
+              front={<Slot asset={lead} lead mat="dark" eager />}
+              back={<Slot asset={lead} lead mat="light" eager />}
+            />
+          </div>
+          <div className="plate-frame__foot">
+            <a className="stretch" href="#/work/logo-designs/stellaviva" data-cursor="Open">
+              <span className="plate-frame__file">{lead.file}</span><br /><span className="muted">Logos &amp; Identity</span>
             </a>
-          ))}
-        </div>
+          </div>
+        </figure>
       </div>
 
+      <div className="hero__strip mono">
+        <span>Vol. 01 / Portfolio monograph</span>
+        <span>{pad(CATEGORIES.length)} Disciplines · {TOTAL_ASSETS} Plates</span>
+      </div>
+
+      {/* Below 1100px the sidebar is gone, so the disciplines ride a ticker instead */}
       <nav className="ticker" aria-label="Disciplines">
         <div className="ticker__track">
           <div className="ticker__group">{ticker}</div>

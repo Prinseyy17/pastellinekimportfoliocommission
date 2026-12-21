@@ -1,5 +1,6 @@
 import { useState, type FormEvent, type ReactElement } from "react";
 import { EMAIL, PORTRAIT, RESUME_URL, SOCIALS } from "../data/portfolio";
+import { SECTIONS } from "./sections";
 import { copyText, useActionPhase, useReveal } from "../hooks/motion";
 import { ActionButton, Slot } from "./ui";
 import "./Closing.css";
@@ -14,18 +15,23 @@ const CAPABILITIES = [
   { label: "Event Layouts", to: "photobooth-layout" },
 ];
 
-/* ---------- About ---------- */
-export function About() {
+/* ---------- 03 / Biography ---------- */
+export function Biography() {
   const ref = useReveal<HTMLDivElement>();
   return (
-    <section id="about" className="section" aria-labelledby="about-title">
-      <div className="container grid about">
-        <div className="about__portrait" ref={ref}>
+    <section id="biography" className="section" aria-labelledby="bio-title">
+      <div className="sheet">
+        <header className="chapter-head">
+          <p className="eyebrow"><span className="chapter-no">03</span> / Artist file</p>
+          <h2 id="bio-title" className="h2">Biography</h2>
+        </header>
+      </div>
+      <div className="sheet about">
+        <figure className="about__portrait plate-frame" ref={ref}>
           <div className="reveal-scale"><Slot asset={PORTRAIT} label="Portrait of KLEO" /></div>
-        </div>
+          <figcaption className="mono about__cap">Artist file / Portrait study</figcaption>
+        </figure>
         <div className="about__body">
-          <p className="eyebrow">About</p>
-          <h2 id="about-title" className="h2">About KLEO</h2>
           <div className="prose">
             <p className="about__lead">
               KLEO is a multidisciplinary designer and photographer who starts every project by understanding the
@@ -42,8 +48,8 @@ export function About() {
           <ul className="tags" aria-label="Capabilities">
             {CAPABILITIES.map((c) => <li key={c.label}><a className="tag" href={`#/work/${c.to}`}>{c.label}</a></li>)}
           </ul>
-          <a className="u-link" href={RESUME_URL} target="_blank" rel="noopener">
-            Resume <span className="arr arr--ext" aria-hidden="true">↗</span>
+          <a className="btn btn--ghost btn--sm" href={RESUME_URL} target="_blank" rel="noopener">
+            CV Summary <span className="arr arr--ext" aria-hidden="true">↗</span>
           </a>
         </div>
       </div>
@@ -51,11 +57,11 @@ export function About() {
   );
 }
 
-/* ---------- Contact ---------- */
+/* ---------- 04 / Inquiry ---------- */
 type Field = "name" | "email" | "message";
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-export function Contact() {
+export function Inquiry() {
   const [copyPhase, runCopy] = useActionPhase();
   const [sendPhase, runSend] = useActionPhase(700, 1800);
   const [errors, setErrors] = useState<Partial<Record<Field, string>>>({});
@@ -95,12 +101,16 @@ export function Contact() {
   });
 
   return (
-    <section id="contact" className="section contact" aria-labelledby="contact-title">
-      <div className="container grid contact__grid">
+    <section id="inquiry" className="section contact" aria-labelledby="contact-title">
+      <div className="sheet">
+        <header className="chapter-head">
+          <p className="eyebrow"><span className="chapter-no">04</span> / Correspondence</p>
+          <h2 id="contact-title" className="h2">Inquiry</h2>
+        </header>
+      </div>
+      <div className="sheet contact__grid">
         <div className="contact__info">
-          <p className="eyebrow">Contact</p>
-          <h2 id="contact-title" className="display contact__title">Start a project</h2>
-          <p className="muted">Briefs, collaborations or a quick hello — replies within two working days.</p>
+          <p className="muted">For commissions and collaborations, start a conversation. Replies within two working days.</p>
           <div className="contact__email">
             <a className="contact__mail" href={`mailto:${EMAIL}`}>{EMAIL}</a>
             <ActionButton
@@ -127,8 +137,8 @@ export function Contact() {
           {field("email", "Email", <input type="email" autoComplete="email" {...aria("email")} />)}
           {field("message", "Message", <textarea rows={6} {...aria("message")} />)}
           <div className="contact__submit">
-            <ActionButton type="submit" className="btn--primary" phase={sendPhase} idle="Send Message" progress="Sending…" done="Sent ✓" />
-            <p className="mono contact__status" role="status">{sentTo ? "" : status}</p>
+            <ActionButton type="submit" className="btn--primary" phase={sendPhase} idle={<>Open Email Draft <span className="arr arr--ext" aria-hidden="true">↗</span></>} progress="Opening…" done="Opened ✓" />
+            <p className="mono contact__status" role="status">{sentTo ? "" : status || "Opens your email app. No submission is stored here."}</p>
           </div>
           {sentTo && (
             <div className="contact__thanks" role="status">
@@ -150,22 +160,22 @@ export function Contact() {
   );
 }
 
-/* ---------- Footer ---------- */
+/* ---------- Colophon ---------- */
 export function Footer() {
   return (
     <footer className="footer">
-      <div className="container footer__top">
+      <div className="footer__top">
+        <p className="mono footer__label">Colophon / Vol. 01</p>
         <nav className="footer__nav" aria-label="Footer">
-          {[["#top", "Top"], ["#work", "Work"], ["#disciplines", "Disciplines"], ["#about", "About"], ["#contact", "Contact"], ["#/gallery", "Gallery"]].map(([h, l]) => (
-            <a key={h} href={h} className="u-link">{l}</a>
-          ))}
+          {SECTIONS.map((s) => <a key={s.id} href={`#${s.id}`} className="u-link">{s.label}</a>)}
+          <a href="#/gallery" className="u-link">3D Hall</a>
         </nav>
         <ul className="footer__social">
           {SOCIALS.map((s) => (
             <li key={s.label}><a className="u-link" href={s.href} target="_blank" rel="noopener">{s.label} <span className="arr arr--ext" aria-hidden="true">↗</span></a></li>
           ))}
         </ul>
-        <p className="mono muted">© 2026 KLEO</p>
+        <a href="#top" className="mono footer__top-link">Back to top <span className="arr" aria-hidden="true">↑</span></a>
       </div>
       <a
         href="#top"
@@ -179,6 +189,7 @@ export function Footer() {
       >
         KLEO
       </a>
+      <p className="mono muted footer__copy">© 2026 KLEO</p>
     </footer>
   );
 }

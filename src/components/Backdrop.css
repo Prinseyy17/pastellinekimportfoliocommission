@@ -1,0 +1,36 @@
+/* Autumn-light backdrop: warm sun through leaves over dark water, under a brown-black tint.
+   Sits behind all content (z-index -2); the cursor safelight sits just above it. */
+.backdrop { position: fixed; inset: 0; z-index: -2; pointer-events: none; overflow: hidden; background: #0b0807; }
+
+/* Slow-moving patches of sunlight (dappled through branches) */
+.backdrop__light { position: absolute; border-radius: 50%; filter: blur(60px); mix-blend-mode: screen; }
+.backdrop__light--a {
+  width: 60vmax; height: 46vmax; top: -18vmax; right: -12vmax;
+  background: radial-gradient(closest-side, rgba(214, 140, 44, 0.34), rgba(140, 70, 18, 0.12) 55%, transparent);
+}
+.backdrop__light--b {
+  width: 42vmax; height: 34vmax; top: 30vh; left: -14vmax;
+  background: radial-gradient(closest-side, rgba(190, 110, 30, 0.2), rgba(120, 40, 14, 0.08) 60%, transparent);
+}
+/* Dark water with a faint glint along the bottom */
+.backdrop__water {
+  position: absolute; inset: auto 0 0; height: 45vh;
+  background:
+    repeating-linear-gradient(178deg, transparent 0 14px, rgba(230, 170, 90, 0.035) 14px 15px),
+    linear-gradient(180deg, transparent, rgba(20, 12, 8, 0.6));
+}
+.backdrop__leaves { position: absolute; inset: 0; width: 100%; height: 100%; filter: saturate(0.9); }
+/* The same brown-black wash as the reference, so text and crimson stay readable */
+.backdrop__tint { position: absolute; inset: 0; background: rgba(14, 8, 6, 0.55); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .backdrop__light--a { animation: sun-drift 26s ease-in-out infinite alternate; }
+  .backdrop__light--b { animation: sun-drift 34s ease-in-out -9s infinite alternate-reverse; }
+  .backdrop__water { animation: water-glint 9s linear infinite; }
+}
+@keyframes sun-drift {
+  0% { translate: 0 0; scale: 1; opacity: 0.85; }
+  50% { translate: -4vmax 3vmax; scale: 1.08; opacity: 1; }
+  100% { translate: 3vmax -2vmax; scale: 0.96; opacity: 0.75; }
+}
+@keyframes water-glint { to { background-position: 0 30px, 0 0; } }

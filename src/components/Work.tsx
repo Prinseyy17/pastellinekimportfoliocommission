@@ -1,7 +1,7 @@
-import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
+import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from "react";
 import { useViewed } from "../hooks/viewed";
 import {
-  CATEGORIES, FILTERS, TOTAL_ASSETS, countLabel, searchCategory,
+  CATEGORIES, FILTERS, TOTAL_ASSETS, pad,
   type Asset, type Category, type FilterId,
 } from "../data/portfolio";
 import { useReveal } from "../hooks/motion";
@@ -10,28 +10,39 @@ import "./Work.css";
 
 type Layout = "grid" | "list";
 
-interface WorkProps { filter: FilterId; onFilter: (f: FilterId) => void }
+interface Plate { c: Category; a: Asset; index: number }
+const PLATES: Plate[] = CATEGORIES.flatMap((c) => c.assets.map((a, index) => ({ c, a, index })));
 
-export function Work({ filter, onFilter }: WorkProps) {
+function matches({ c, a }: Plate, q: string) {
+  if (!q) return true;
+  return [a.code, a.title, a.file, c.title, c.subtitle, ...c.keywords].some((s) => s.toLowerCase().includes(q));
+}
+
+interface WallProps {
+  filter: FilterId;
+  onFilter: (f: FilterId) => void;
+  onOpen: (slug: string, index: number) => void;
+}
+
+/** 02 / Contact sheet — every plate on one wall. Clicking a plate opens it in the Lightbox. */
+export function PlateWall({ filter, onFilter, onOpen }: WallProps) {
   const [layout, setLayout] = useState<Layout>("grid");
   const [query, setQuery] = useState("");
-
-  const results = CATEGORIES
-    .map((c) => ({ c, ...searchCategory(c, query) }))
-    .filter((r) => (filter === "all" || r.c.group === filter) && r.match);
-  const narrowed = filter !== "all" || query.trim() !== "";
   const seen = useViewed();
+  const q = query.trim().toLowerCase();
+  const shown = PLATES.filter((p) => (filter === "all" || p.c.group === filter) && matches(p, q));
 
   return (
-    <section id="work" className="section" aria-labelledby="work-title">
-      <div className="container">
-        <header className="section-head">
-          <p className="eyebrow">
-            Selected Work / {TOTAL_ASSETS} Assets
-            {seen.size > 0 && <span className="work__seen"> · {seen.size === TOTAL_ASSETS ? "all seen ✓" : `${seen.size} seen`}</span>}
-          </p>
-          <h2 id="work-title" className="h2">Selected Work</h2>
-          <a className="u-link section-head__aside" href="#/gallery">Walk through it in 3D <span className="arr" aria-hidden="true">→</span></a>
+    <section id="plates" className="section" aria-labelledby="plates-title">
+      <div className="sheet">
+        <header className="chapter-head">
+          <p className="eyebrow"><span className="chapter-no">02</span> / Contact sheet</p>
+          <div className="chapter-head__row">
+            <h2 id="plates-title" className="h2">The Plate Wall</h2>
+            <a className="btn btn--ghost btn--sm" href="#/work/creative-photography" data-cursor="Turn the drum">
+              Cylinder View <span className="arr" aria-hidden="true">↻</span>
+            </a>
+          </div>
         </header>
 
         <div className="work-bar">
@@ -41,24 +52,75 @@ export function Work({ filter, onFilter }: WorkProps) {
             <LayoutToggle value={layout} onChange={setLayout} />
           </div>
         </div>
-        <p className="sr-only" role="status">{results.length} of 7 categories shown</p>
+        <p className="mono muted plates__count" role="status">
+          {pad(shown.length)} / {TOTAL_ASSETS} plates on view
+          {seen.size > 0 && <span className="work__seen"> · {seen.size === TOTAL_ASSETS ? "all seen ✓" : `${seen.size} seen`}</span>}
+        </p>
 
-        {results.length === 0 ? (
+        {shown.length === 0 ? (
           <div className="work-empty">
-            <p className="h2">No match for “{query}”.</p>
+            <p className="h2">No plate matches “{query}”.</p>
             <button type="button" className="btn btn--ghost" onClick={() => { setQuery(""); onFilter("all"); }}>
               Clear search &amp; filters
             </button>
           </div>
+        ) : layout === "grid" ? (
+          <div className="plates">
+            {shown.map((p) => (
+              <PlateCard key={p.a.code} plate={p} seen={seen.has(p.a.code)} onOpen={() => onOpen(p.c.slug, p.index)} />
+            ))}
+          </div>
         ) : (
-          <div className={`bento ${layout === "list" ? "is-list" : ""} ${narrowed ? "is-filtered" : ""}`}>
-            {results.map(({ c, hits }) => (
-              <WorkCard key={c.slug} category={c} hits={hits} list={layout === "list"} />
+          <div className="plate-index" role="table" aria-label="Plates">
+            <div className="plate-index__head mono" role="row">
+              <span role="columnheader">Plate</span><span role="columnheader">Title</span>
+              <span role="columnheader">Discipline</span><span role="columnheader">File</span>
+              <span role="columnheader" aria-label="Open">↗</span>
+            </div>
+            {shown.map((p) => (
+              <button key={p.a.code} type="button" role="row" className="plate-index__row" data-cursor="View" onClick={() => onOpen(p.c.slug, p.index)}>
+                <span role="cell" className="mono plate-index__code">{seen.has(p.a.code) && "✓ "}{p.a.code}</span>
+                <span role="cell">{p.a.title}</span>
+                <span role="cell" className="muted">{p.c.title}</span>
+                <span role="cell" className="mono muted plate-index__file">{p.a.file}</span>
+                <span role="cell" className="arr arr--ext" aria-hidden="true">↗</span>
+              </button>
             ))}
           </div>
         )}
       </div>
     </section>
+  );
+}
+
+/* ---------- One plate on the wall ---------- */
+function PlateCard({ plate: { c, a, index }, seen, onOpen }: { plate: Plate; seen: boolean; onOpen: () => void }) {
+  const ref = useReveal<HTMLElement>();
+  const tall = c.slug === "poster-designs";
+  const frame = { "--ar": tall ? "4 / 5" : "4 / 3" } as CSSProperties;
+  const media = (() => {
+    switch (c.slug) {
+      case "logo-designs":
+        return <FlipFrame label={`${a.code} mat`} front={<Slot asset={a} lead={index === 0} mat="dark" style={frame} />} back={<Slot asset={a} lead={index === 0} mat="light" style={frame} />} />;
+      case "poster-designs":
+        return <FlipFrame label={`${a.code} brief`} front={<Slot asset={a} style={frame} />} back={<PosterBrief asset={a} onOpen={onOpen} />} />;
+      case "shirt-designing":
+        return <FlipFrame label={`${a.code} specs`} front={<Slot asset={a} style={frame} />} back={<ShirtSpecs asset={a} onOpen={onOpen} />} />;
+      default:
+        return <Slot asset={a} style={frame} />;
+    }
+  })();
+
+  return (
+    <figure ref={ref} className={`plate has-stretch ${tall ? "plate--tall" : ""}`}>
+      <div className="plate__media reveal-scale">{media}</div>
+      <figcaption className="plate__cap">
+        <span className="mono plate__code">{seen && <span className="plate__seen" aria-label="seen">✓ </span>}{a.code}</span>
+        <button type="button" className="stretch plate__title" data-cursor="View" onClick={onOpen}>
+          {a.title} <span className="arr arr--ext" aria-hidden="true">↗</span>
+        </button>
+      </figcaption>
+    </figure>
   );
 }
 
@@ -152,7 +214,7 @@ function LayoutToggle({ value, onChange }: { value: Layout; onChange: (l: Layout
       {(["grid", "list"] as const).map((l) => (
         <button key={l} type="button" className="toggle__btn" aria-pressed={value === l} onClick={() => set(l)}>
           <Swap active={value === l ? 1 : 0} items={[<LayoutIcon kind={l} />, <LayoutIcon kind={l} on />]} />
-          <span>{l === "grid" ? "Grid" : "List"}</span>
+          <span>{l === "grid" ? "Grid" : "Index"}</span>
         </button>
       ))}
     </div>
@@ -166,97 +228,6 @@ const LayoutIcon = ({ kind, on }: { kind: Layout; on?: boolean }) => (
       : <><rect x="1" y="1.5" width="12" height="3" /><rect x="1" y="5.5" width="12" height="3" /><rect x="1" y="9.5" width="12" height="3" /></>}
   </svg>
 );
-
-/* ---------- Bento card ---------- */
-function WorkCard({ category: c, hits, list }: { category: Category; hits: Asset[]; list: boolean }) {
-  const ref = useReveal<HTMLElement>();
-  const href = `#/work/${c.slug}`;
-  return (
-    <article ref={ref} className={`card card--${c.slug} has-stretch`}>
-      <div className="card__media reveal-scale" style={{ viewTransitionName: `media-${c.slug}` } as CSSProperties}>
-        {list ? <Slot asset={c.assets[0]} fill /> : <CardMedia c={c} href={href} />}
-      </div>
-      <div className="card__meta">
-        <span className="mono card__no">{c.no}</span>
-        <div className="card__text">
-          <h3 className="card__title"><a href={href} className="stretch" data-cursor="Open">{c.title}</a></h3>
-          <p className="card__sub">
-            {hits.length ? <>Match: <span className="mono">{hits.map((h) => h.file).join(", ")}</span></> : c.subtitle}
-          </p>
-        </div>
-        <span className="mono card__count">{countLabel(c.assets.length)}</span>
-        <span className="arr card__arr" aria-hidden="true">→</span>
-      </div>
-    </article>
-  );
-}
-
-function CardMedia({ c, href }: { c: Category; href: string }): ReactNode {
-  const a = c.assets;
-  switch (c.slug) {
-    case "design-thinking":
-      return (
-        <div className="m-dt">
-          <Slot asset={a[0]} fill />
-          <Slot asset={a[1]} />
-          <Slot asset={a[2]} />
-        </div>
-      );
-    case "logo-designs":
-      return (
-        <div className="m-lg">
-          <FlipFrame
-            label="STELLAVIVA mat"
-            front={<Slot asset={a[0]} lead mat="dark" />}
-            back={<Slot asset={a[0]} lead mat="light" />}
-          />
-          <div className="m-lg__row">{a.slice(1).map((x) => <Slot key={x.code} asset={x} />)}</div>
-        </div>
-      );
-    case "creative-photography":
-      return <div className="m-ph">{a.map((x) => <Slot key={x.code} asset={x} fill />)}</div>;
-    case "social-media-management":
-      return (
-        <div className="m-sm">
-          {a.map((x) => (
-            <div key={x.code} className="post">
-              <div className="post__head"><span className="post__avatar" /> <span className="mono">{x.code}</span></div>
-              <Slot asset={x} />
-              <div className="post__foot" aria-hidden="true"><span>♡</span><span>◯</span><span>↗</span></div>
-            </div>
-          ))}
-        </div>
-      );
-    case "poster-designs":
-      return (
-        <div className="m-pair">
-          {a.map((x) => (
-            <FlipFrame
-              key={x.code}
-              label={`${x.code} brief`}
-              front={<Slot asset={x} />}
-              back={<PosterBrief asset={x} href={href} />}
-            />
-          ))}
-        </div>
-      );
-    case "shirt-designing":
-      return (
-        <div className="m-stack">
-          {a.map((x) => (
-            <FlipFrame
-              key={x.code}
-              label={`${x.code} specs`}
-              front={<Slot asset={x} />}
-              back={<ShirtSpecs asset={x} href={href} />}
-            />
-          ))}
-        </div>
-      );
-    default:
-      return <Slot asset={a[0]} />;
-  }
-}
 
 export function PosterBrief({ asset, href, onOpen }: { asset: Asset; href?: string; onOpen?: () => void }) {
   return (

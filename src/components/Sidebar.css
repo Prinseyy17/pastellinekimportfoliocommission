@@ -1,0 +1,38 @@
+/* Left "Catalogue index" rail (≥1100px). Sticky under the header. */
+.monograph { display: grid; grid-template-columns: var(--rail-w) minmax(0, 1fr); }
+.monograph__body { min-width: 0; border-left: 1px solid var(--line); }
+
+.index-rail { position: relative; }
+.index-rail__inner {
+  position: sticky; top: var(--header-h);
+  height: calc(100svh - var(--header-h)); overflow-y: auto; scrollbar-width: none;
+  display: flex; flex-direction: column; gap: var(--s2);
+  padding: var(--s3) var(--s2) var(--s3) var(--s3);
+}
+.index-rail__inner::-webkit-scrollbar { display: none; }
+.index-rail__head { color: var(--ember); font-size: 10px; letter-spacing: 0.14em; }
+.star { color: var(--crimson); }
+
+.index-rail__chapters { display: grid; gap: 2px; margin-bottom: var(--s3); }
+.index-rail__chapter, .index-rail__disc {
+  display: flex; align-items: center; gap: 10px; min-height: 36px; padding: 0 10px;
+  border-radius: var(--r-sm); font-size: 13px; color: var(--muted);
+}
+.index-rail__chapter .mono, .index-rail__disc .mono { font-size: 10px; color: var(--muted); opacity: 0.8; }
+.index-rail__chapter:hover, .index-rail__disc:hover { color: var(--text); background: var(--surface-2); }
+.index-rail__chapter[aria-current] { background: rgba(200, 29, 46, 0.22); color: var(--text); box-shadow: inset 2px 0 0 var(--crimson); }
+.index-rail__chapter[aria-current] .mono { color: var(--ember); opacity: 1; }
+.index-rail__chev { margin-left: auto; color: var(--ember); opacity: 0; }
+.index-rail__chapter[aria-current] .index-rail__chev { opacity: 1; }
+
+.index-rail__label { font-size: 10px; letter-spacing: 0.14em; color: var(--muted); padding: 0 10px; }
+.index-rail__disciplines { display: grid; gap: 0; }
+.index-rail__disc { min-height: 34px; font-size: 12px; }
+
+.index-rail__colophon { margin-top: auto; font-size: 10px; letter-spacing: 0.14em; color: var(--muted); padding: var(--s3) 10px 0; line-height: 1.7; }
+
+@media (max-width: 1099px) {
+  .monograph { grid-template-columns: minmax(0, 1fr); }
+  .monograph__body { border-left: 0; }
+  .index-rail { display: none; }
+}
