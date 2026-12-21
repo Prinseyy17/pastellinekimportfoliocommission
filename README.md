@@ -1,43 +1,61 @@
-# KLEO (@kleoxd) — Portfolio
+# Portfolio Website
 
-React + TypeScript + Vite. Hash routes (`#/work/<category>`), no backend.
+A single-page portfolio for a designer and photographer, laid out like a museum
+monograph: a catalogue index, a wall of plates, a biography and an inquiry form,
+with a 3D walk-through gallery.
 
+Built with React, TypeScript and Vite. It is a static site with no backend, so it
+can be hosted anywhere that serves files.
+
+## Features
+- **Catalogue:** an index of disciplines with a live preview of each.
+- **Plate wall:** every piece on one page, with filters, search, a grid or list view,
+  and a full-screen viewer.
+- **Case studies:** one page per discipline, including a rotating photo cylinder.
+- **3D Hall:** a walk-through gallery of the work.
+- **Details:**
+  - an intro screen and a "seen" count for viewed pieces
+  - flip cards and cursor hints
+  - an animated autumn background
+- **Accessible:** responsive from phone to desktop, keyboard friendly, and calmer for
+  visitors who turn off animations.
+
+## Getting started
 ```
 npm install
 npm run dev      # http://localhost:4185
-npm run build    # static site in dist/ — upload that folder anywhere
+npm run build    # static site in dist/
 ```
-
-## Deploying (GitHub Pages)
-Live site: https://prinseyy17.github.io/pastellinekimportfoliocommission/
-
-```
-npm run deploy           # build, publish the site, push committed source to in-development
-npm run deploy:site      # build and publish the site only
-npm run deploy -- --dry-run   # build and check, push nothing
-```
-Commit your changes first so the source branch matches the site. The script stops
-before publishing anything if the build fails. Pages updates within about a minute.
 
 ## Opening it
-The `index.html` in this folder is Vite's source page: opening it directly (or with
-Live Server) shows a blank page. Use one of these instead:
+- **VS Code:** open this folder and press **F5** to start the dev server and open the site.
+- **No server:** run `npm run build`, then open `dist/index.html` straight from disk.
+  Keep `dist/assets/` next to it.
 
-- **VS Code:** open this folder (`PastellineKim Portfolio`) and press **F5**. It starts the
-  dev server and opens the site in Edge (or pick "Open portfolio in Chrome").
-  Ctrl+Shift+B starts the dev server alone.
-- **No server:** run `npm run build`, then double-click `dist/index.html`.
-  The build puts the app's code inside that page so it opens straight from disk.
-  Keep `dist/assets/` next to it, since the images live there.
+## Deploying (GitHub Pages)
+```
+npm run deploy                # build, publish the site, push the source branch
+npm run deploy:site           # build and publish the site only
+npm run deploy -- --dry-run   # build and check, push nothing
+```
+Commit your changes first. The script stops before publishing if the build fails.
 
-## Images
-Each picture lives in `src/assets/work/<category>/<exact file name>`.
-Replace a file with one of the same name, or edit `file`, `w` and `h` in
-`src/data/portfolio.ts`. A slot with no file shows a labelled placeholder.
-The About portrait goes in `src/assets/work/about/portrait.jpg`.
+## Editing content
+- **Work and images:** listed in `src/data/portfolio.ts`. Each picture lives in
+  `src/assets/work/<category>/`. A missing file shows a labelled placeholder.
+- **Contact details:** set `EMAIL`, `SOCIALS` and `RESUME_URL` in the same file.
+- **Background video:** `src/assets/backdrop/`.
 
-## Still to fill in (`src/data/portfolio.ts`)
-- `EMAIL`, `SOCIALS` (profile URLs), `RESUME_URL` (put the PDF in `public/`)
-- Titles for LG-02..04, PH-01..06, SM-01..03, PS-02, SH-01 and each category's brief
+## Project layout
+```
+src/
+  components/   page sections, gallery, lightbox, shared UI
+  data/         portfolio content
+  hooks/        motion, routing, seen-tracking
+  styles/       design tokens and base styles
+scripts/        deploy script
+v1-static/      earlier static version
+```
 
-The previous static version is kept in `v1-static/`.
+## Credits
+Background footage from [Pexels](https://www.pexels.com/video/854519/), used under the Pexels licence.
