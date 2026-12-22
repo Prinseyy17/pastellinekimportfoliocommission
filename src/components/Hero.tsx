@@ -5,7 +5,8 @@ import { FlipFrame, Slot } from "./ui";
 import "./Hero.css";
 
 const LINES = ["KLEO"];
-const lead = getCategory("logo-designs")!.assets[0];
+/* The clown portrait of Faith; flipping the plate shows the motion-blurred frame */
+const [lead, leadBack] = getCategory("creative-photography")!.assets;
 
 export function Hero({ onFilter }: { onFilter: (f: FilterId) => void }) {
   const cta = useMagnetic<HTMLAnchorElement>(0.25);
@@ -49,14 +50,14 @@ export function Hero({ onFilter }: { onFilter: (f: FilterId) => void }) {
           </figcaption>
           <div className="plate-frame__media">
             <FlipFrame
-              label="Stellaviva mat"
-              front={<Slot asset={lead} lead mat="dark" eager />}
-              back={<Slot asset={lead} lead mat="light" eager />}
+              label="photo"
+              front={<Slot asset={lead} lead eager />}
+              back={<Slot asset={leadBack} lead eager />}
             />
           </div>
           <div className="plate-frame__foot">
-            <a className="stretch" href="#/work/logo-designs/stellaviva" data-cursor="Open">
-              <span className="plate-frame__file">{lead.file}</span><br /><span className="muted">Logos &amp; Identity</span>
+            <a className="stretch" href={`#/work/creative-photography/${lead.slug}`} data-cursor="Open">
+              <span className="plate-frame__file">{lead.title}</span><br /><span className="muted">Creative Photography</span>
             </a>
           </div>
         </figure>
